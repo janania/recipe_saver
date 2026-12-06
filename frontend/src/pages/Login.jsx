@@ -22,9 +22,7 @@ function Login() {
             });
 
             localStorage.setItem("token", response.data.token);
-
             navigate("/");
-
         } catch (error) {
             setError(
                 error.response?.data?.error || "Login failed"
@@ -35,38 +33,86 @@ function Login() {
     }
 
     return (
-        <div>
-            <h1>Login</h1>
+        <main className="auth-page">
 
-            <form onSubmit={handleLogin}>
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
+            <div className="auth-brand">
+                <span className="brand-icon">✳</span>
+                RecipeKeeper
+            </div>
 
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
+            <section className="auth-card">
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Logging in..." : "Login"}
-                </button>
-            </form>
+                <span className="eyebrow">
+                    YOUR PERSONAL DIGITAL COOKBOOK
+                </span>
 
-            {error && <p>{error}</p>}
+                <h1>Welcome back.</h1>
 
-            <p>
-                Don't have an account?{" "}
-                <Link to="/signup">Sign up</Link>
+                <p className="auth-description">
+                    Your favorite recipes are waiting for you.
+                </p>
+
+                <form
+                    className="auth-form"
+                    onSubmit={handleLogin}
+                >
+                    <div className="form-group">
+                        <label htmlFor="email">
+                            Email address
+                        </label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            autoComplete="email"
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="password">
+                            Password
+                        </label>
+
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="current-password"
+                            required
+                        />
+                    </div>
+
+                    {error && (
+                        <p className="error-message">{error}</p>
+                    )}
+
+                    <button
+                        className="auth-submit"
+                        type="submit"
+                        disabled={loading}
+                    >
+                        {loading ? "Logging in..." : "Log in →"}
+                    </button>
+                </form>
+
+                <p className="auth-switch">
+                    Don't have an account?{" "}
+                    <Link to="/signup">Sign up</Link>
+                </p>
+
+            </section>
+
+            <p className="auth-footer">
+                Made for the love of cooking.
             </p>
-        </div>
+
+        </main>
     );
 }
 

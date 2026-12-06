@@ -24,7 +24,6 @@ function Signup() {
             });
 
             navigate("/login");
-
         } catch (error) {
             setError(
                 error.response?.data?.error || "Signup failed"
@@ -35,47 +34,105 @@ function Signup() {
     }
 
     return (
-        <div>
-            <h1>Create an Account</h1>
+        <main className="auth-page">
 
-            <form onSubmit={handleSignup}>
-                <input
-                    type="text"
-                    placeholder="Username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    required
-                />
+            <div className="auth-brand">
+                <span className="brand-icon">✳</span>
+                RecipeKeeper
+            </div>
 
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
+            <section className="auth-card">
 
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    minLength={8}
-                    required
-                />
+                <span className="eyebrow">
+                    MAKE SOMETHING DELICIOUS
+                </span>
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Creating account..." : "Sign Up"}
-                </button>
-            </form>
+                <h1>Start your cookbook.</h1>
 
-            {error && <p>{error}</p>}
+                <p className="auth-description">
+                    A beautiful home for all the recipes you love.
+                </p>
 
-            <p>
-                Already have an account?{" "}
-                <Link to="/login">Login</Link>
+                <form
+                    className="auth-form"
+                    onSubmit={handleSignup}
+                >
+                    <div className="form-group">
+                        <label htmlFor="username">
+                            Username
+                        </label>
+
+                        <input
+                            id="username"
+                            type="text"
+                            placeholder="Your username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            autoComplete="username"
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="email">
+                            Email address
+                        </label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            autoComplete="email"
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="password">
+                            Password
+                        </label>
+
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="At least 8 characters"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="new-password"
+                            minLength={8}
+                            required
+                        />
+                    </div>
+
+                    {error && (
+                        <p className="error-message">{error}</p>
+                    )}
+
+                    <button
+                        className="auth-submit"
+                        type="submit"
+                        disabled={loading}
+                    >
+                        {loading
+                            ? "Creating account..."
+                            : "Create my account →"}
+                    </button>
+                </form>
+
+                <p className="auth-switch">
+                    Already have an account?{" "}
+                    <Link to="/login">Log in</Link>
+                </p>
+
+            </section>
+
+            <p className="auth-footer">
+                Made for the love of cooking.
             </p>
-        </div>
+
+        </main>
     );
 }
 
