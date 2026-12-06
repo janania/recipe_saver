@@ -1,7 +1,9 @@
 const express = require("express");
 const { Recipe } = require("../models");
+const authenticateToken = require("../middleware/authMiddleware");
 
 const router = express.Router();
+router.use(authenticateToken);
 
 
 // Save a recipe
@@ -10,12 +12,11 @@ router.post("/save", async (req, res) => {
     try {
 
         const {
-            title,
-            instagramUrl,
-            ingredients,
-            instructions,
-            userId
-        } = req.body;
+        title,
+        instagramUrl,
+        ingredients,
+        instructions
+    } = req.body;
 
 
         const recipe = await Recipe.create({
@@ -23,7 +24,7 @@ router.post("/save", async (req, res) => {
             instagramUrl,
             ingredients,
             instructions,
-            UserId: userId
+            UserId: req.user.id
         });
 
 
@@ -47,13 +48,13 @@ router.post("/save", async (req, res) => {
 
 
 // Get all recipes for a user
-router.get("/:userId", async (req, res) => {
+router.get("/", async (req, res) => {
 
     try {
 
         const recipes = await Recipe.findAll({
             where: {
-                UserId: req.params.userId
+                UserId: req.user.id
             }
         });
 
@@ -78,10 +79,7 @@ router.post("/from-instagram", async (req, res) => {
 
     try {
 
-        const {
-            url,
-            userId
-        } = req.body;
+        const { url } = req.body;
 
 
         const scrapeInstagram = require("../services/scraperService");
@@ -107,7 +105,7 @@ router.post("/from-instagram", async (req, res) => {
 
             instructions: recipeData.instructions,
 
-            UserId: userId
+            UserId: req.user.id
 
         });
 

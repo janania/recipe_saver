@@ -28,7 +28,7 @@ function Home() {
             );
 
 
-            setRecipe(response.data);
+            setRecipe(response.data.recipe);
 
 
         } catch(error) {

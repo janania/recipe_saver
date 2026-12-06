@@ -1,7 +1,4 @@
-console.log(
-    "Gemini key:",
-    process.env.GEMINI_API_KEY?.substring(0, 10)
-);
+
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 require("dotenv").config();
 
