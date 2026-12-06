@@ -99,7 +99,7 @@ router.post("/from-instagram", async (req, res) => {
         // Save recipe
         const recipe = await Recipe.create({
 
-            title: "Instagram Recipe",
+            title: recipeData.title || "Instagram Recipe",
 
             instagramUrl: url,
 
